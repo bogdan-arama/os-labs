@@ -8,15 +8,15 @@ built with `riscv64-linux-gnu-gcc` and run in QEMU 10.2.
 
 | Lab | Topic | Track | What is in the folder |
 |-----|-------|-------|-----------------------|
-| [lab1](lab1) | The OS as a resource manager | A – Linux | `report.md`, Word report |
-| [lab2](lab2) | Meet the OS you will build | B – xv6 | `sleep.c`, `Makefile`, `notes.md`, Word report |
-| [lab3](lab3) | Shell, pipes and text filters | A – Linux | `oneliners.sh`, `report.sh`, Word report |
-| [lab4](lab4) | The xv6 shell from the outside | B – xv6 | `sleep.c`, `args.c`, `args_linux.c`, `Makefile`, Word report |
-| [lab5](lab5) | The file system with your own hands | A – Linux | `report.md` (Word report together with lab 6) |
-| [lab6](lab6) | Inside the xv6 file system | B – xv6 | `mystat.c`, `find.c`, `Makefile`, `notes.md`, Word report for labs 5–6 |
-| [lab7](lab7) | Processes, redirection, a pipe | A – Linux | `run.c`, `zombie.c`, `redirect.c`, `pipeline.c`, `pipeline3.c`, `report.md` |
-| [lab8](lab8) | The same calls inside xv6 | B – xv6 | `run.c`, `pingpong.c`, `primes.c`, `Makefile`, `notes.md`, Word report for labs 7–8 |
-| [lab9](lab9) | Watching system calls with strace | A – Linux | `syscalls.c`, `report.md` |
+| [lab01](lab01) | The OS as a resource manager | A – Linux | `report.md`, Word report |
+| [lab02](lab02) | Meet the OS you will build | B – xv6 | `sleep.c`, `Makefile`, `notes.md`, Word report |
+| [lab03](lab03) | Shell, pipes and text filters | A – Linux | `oneliners.sh`, `report.sh`, Word report |
+| [lab04](lab04) | The xv6 shell from the outside | B – xv6 | `sleep.c`, `args.c`, `args_linux.c`, `Makefile`, Word report |
+| [lab05](lab05) | The file system with your own hands | A – Linux | `report.md` (Word report together with lab 6) |
+| [lab06](lab06) | Inside the xv6 file system | B – xv6 | `mystat.c`, `find.c`, `Makefile`, `notes.md`, Word report for labs 5–6 |
+| [lab07](lab07) | Processes, redirection, a pipe | A – Linux | `run.c`, `zombie.c`, `redirect.c`, `pipeline.c`, `pipeline3.c`, `report.md` |
+| [lab08](lab08) | The same calls inside xv6 | B – xv6 | `run.c`, `pingpong.c`, `primes.c`, `Makefile`, `notes.md`, Word report for labs 7–8 |
+| [lab09](lab09) | Watching system calls with strace | A – Linux | `syscalls.c`, `report.md` |
 | [lab10](lab10) | Add a system call: trace | B – xv6 | `trace.c`, `trace.patch`, `Makefile`, `notes.md`, Word report for labs 9–10 |
 | [lab11](lab11) | The race and the semaphore | A – Linux | `race.c`, `mutex.c`, `sem.c`, `order.c`, `parking.c`, `atomic.c`, `report.md` |
 | [lab12](lab12) | Producer, consumer and the other tools | A – Linux | `prodcons.c`, `condvar.c`, `readers.c`, `deadlock.c` (fixed), `deadlock_original.c`, `report.md` |
@@ -51,15 +51,15 @@ Lab 13 adds `kernel/sem.c` (semaphores 24–26 and the optional `sem_trydown` 27
 ## Running the Linux programs
 
 ```bash
-cd lab3 && cp oneliners.sh report.sh ~/os-lab3/ && cd ~/os-lab3 && chmod +x report.sh && bash oneliners.sh && ./report.sh access.log
+cd lab03 && cp oneliners.sh report.sh ~/os-lab3/ && cd ~/os-lab3 && chmod +x report.sh && bash oneliners.sh && ./report.sh access.log
 ```
 
 ```bash
-cd lab7 && for f in run zombie redirect pipeline pipeline3; do gcc -Wall -Wextra -o $f $f.c; done
+cd lab07 && for f in run zombie redirect pipeline pipeline3; do gcc -Wall -Wextra -o $f $f.c; done
 ```
 
 ```bash
-cd lab9 && gcc -Wall -Wextra -o syscalls syscalls.c && strace -e trace=openat,write,read,close ./syscalls
+cd lab09 && gcc -Wall -Wextra -o syscalls syscalls.c && strace -e trace=openat,write,read,close ./syscalls
 ```
 
 ```bash
